@@ -9,7 +9,17 @@
 </head>
 <body>
   <main aria-label="Calculator">
-    <header><i></i><b></b>POKÉDEX</header>
+    <header>
+      <button id="lens" aria-label="Change theme" aria-haspopup="dialog" title="Change theme"></button>
+      <b></b><span id="brand">Pokédex</span>
+    </header>
+    <dialog aria-labelledby="theme-heading">
+      <form method="dialog">
+        <h2 id="theme-heading">Choose a theme</h2>
+        <button aria-label="Close" value="close">×</button>
+      </form>
+      <div id="themes"></div>
+    </dialog>
     <section aria-label="Display">
       <div id="history"></div>
       <output>0</output>

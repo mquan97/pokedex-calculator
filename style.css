@@ -52,17 +52,17 @@ header::after {
   background: #641024;
   clip-path: polygon(0 88%,31% 88%,44% 0,100% 0,100% 11%,44% 11%,31% 100%,0 100%);
 }
-header i, header b {
+#lens, header b {
   position: absolute;
   left: 0;
   top: 14px;
   border-radius: 50%;
   border: 2px solid #202131;
 }
-header i {
+#lens {
   width: 52px;
   height: 52px;
-  background: radial-gradient(circle at 32% 26%, white 9%, #85faff 11%, #00adeb 41%, #005394 68%, #12254a);
+  background: radial-gradient(circle at 32% 26%, white 9%, hsl(var(--hue,196) 100% 83%) 11%, hsl(var(--hue,196) 100% 48%) 41%, hsl(var(--hue,196) 98% 30%) 68%, #12254a);
   box-shadow: 0 0 0 5px ivory, 0 0 0 7px #302134;
 }
 header b {
@@ -108,10 +108,10 @@ button {
   cursor: pointer;
   touch-action: manipulation;
 }
-button:nth-child(-n+3) { background: #e0e6dc }
+.keys button:nth-child(-n+3) { background: #e0e6dc }
 button.clear { background: #ffdecb; color: #893e1c; font-size: 19px }
-button:nth-child(4n) { background: #d3ebd9; font-size: 28px }
-button:last-child { background: #246548; color: white }
+.keys button:nth-child(4n) { background: #d3ebd9; font-size: 28px }
+.keys button:last-child { background: #246548; color: white }
 button:hover { filter: brightness(.95) }
 button:active { transform: scale(.94) }
 button:focus-visible { outline: 3px solid #ac5a30 }
@@ -167,3 +167,112 @@ main .keys button:last-child {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M27 3Q33 18 18 29L15 19C-12 66 66 69 48 22L42 30Q44 13 27 3' fill='%23f44b16' stroke='%23bf3314' stroke-width='2'/%3E%3Cpath d='M30 26C32 36 16 40 25 52Q44 58 38 38L34 42Z' fill='%23ffe854'/%3E%3C/svg%3E"), linear-gradient(140deg,#ffe4cd,#ff9064);
 }
 
+
+#brand { text-transform: uppercase; letter-spacing: 1px; font-size: clamp(11px,3.8vw,15px) }
+
+#lens:focus-visible { outline: 3px solid white; outline-offset: 8px }
+.keys button.digit { background-image: var(--sprite) }
+[data-theme="pokedex"] { --case:#db2542; --trim:#70142c }
+[data-theme="naruto"] { --case:#ec7019; --trim:#242736; --paper:#ffedc8; --accent:#ffad4a; --sky:#824229 }
+[data-theme="doraemon"] { --case:#008cd1; --trim:#bc2140; --paper:#f0fbff; --accent:#ffd44f; --sky:#87defc }
+[data-theme="dragon"] { --case:#1746a0; --trim:#ed720e; --paper:#fff1b7; --accent:#ffa323; --sky:#e27b24 }
+[data-theme="conan"] { --case:#243f79; --trim:#121d39; --paper:#d4eeee; --accent:#fa6671; --sky:#446284 }
+[data-theme="potter"] { --case:#771f38; --trim:#401629; --paper:#ffe6b7; --accent:#eabe60; --sky:#643a55 }
+body:not([data-theme="pokedex"]) {
+  background: radial-gradient(ellipse at top,var(--sky),#101525);
+}
+body:not([data-theme="pokedex"]) main {
+  background: linear-gradient(165deg,#fff2,transparent 35%),var(--case);
+  box-shadow: inset 3px 3px #fff4, inset -5px -5px #0002, 0 6px var(--trim), 0 9px #101221, 0 28px 50px #0006;
+  border-color:#121827;
+}
+body:not([data-theme="pokedex"]) header { text-shadow: 0 2px 2px #10152599 }
+body:not([data-theme="pokedex"]) header::after { background: var(--trim) }
+body:not([data-theme="pokedex"]) main::after { background: repeating-linear-gradient(110deg,transparent 0 5px,var(--trim) 5px 9px) }
+body:not([data-theme="pokedex"]) section {
+  background: var(--paper);
+  color: #17233b;
+  box-shadow: inset 2px 3px 4px #20382533,0 0 0 7px var(--accent),0 0 0 9px var(--trim);
+}
+body:not([data-theme="pokedex"]) main .keys button {
+  background: var(--paper);
+  box-shadow: 0 3px var(--trim);
+  image-rendering: auto;
+}
+body:not([data-theme="pokedex"]) main .keys button:is(.move,.clear,:last-child) { background: var(--accent) }
+body:not([data-theme="pokedex"]) main .keys button:is(.digit,.move,:last-child) {
+  background-image: var(--sprite);
+  background-repeat:no-repeat;
+  background-size: auto 93%;
+  background-position:center;
+  box-shadow: inset 0 0 0 100px #fffb,0 3px var(--trim);
+}
+body:not([data-theme="pokedex"]) main .keys button:last-child { background-image:var(--icon); box-shadow: inset 0 0 0 100px #fff7,0 3px var(--trim) }
+body[data-theme="doraemon"] main .keys button { border-radius: 40% }
+body[data-theme="potter"] #brand { font-family: Georgia,serif; color:#ffde87 }
+body[data-theme="naruto"] #brand, body[data-theme="dragon"] #brand { font-style: italic; font-weight: 900 }
+body[data-theme="conan"] main .keys button { border-radius: 6px }
+dialog {
+  width: min(330px,92vw);
+  border: 2px solid #17233b;
+  border-radius: 22px;
+  padding: 18px;
+  background: #f5f6fb;
+  color: #17233b;
+  box-shadow: 0 18px 60px #0006;
+}
+dialog::backdrop { background:#09152aba; backdrop-filter:blur(4px) }
+dialog form { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px }
+dialog h2 { font-size:19px; margin:0 }
+dialog form button { width:36px; height:36px; background:#e1e6f0 }
+#themes { display:grid; grid-template-columns:repeat(2,1fr); gap:10px }
+#themes button {
+  position:relative;
+  height:100px;
+  border-radius:14px;
+  color:white;
+  font:700 14px system-ui;
+  background:linear-gradient(155deg,var(--case) 50%,var(--trim));
+  text-shadow:0 1px 3px #000a;
+  box-shadow:inset 0 -30px 24px -15px #10152580;
+}
+#themes button::before {
+  content:"";
+  display:block;
+  width:48px;
+  height:48px;
+  margin:0 auto 6px;
+  background:var(--icon) center / 85% no-repeat #fff9eb;
+  border-radius:50%;
+}
+#themes [aria-pressed=true]::after {
+  content:"✓";
+  position:absolute;
+  right:6px;
+  top:6px;
+  background:white;
+  color:#162039;
+  width:20px;
+  border-radius:50%;
+  text-shadow:none;
+}
+#themes button:focus-visible { outline:3px solid #182538; outline-offset:2px }
+@media (max-width:350px) { header b { left:66px; transform:scale(.75); transform-origin:left } }
+
+body[data-theme="naruto"] { --hue: 26 }
+body[data-theme="doraemon"] { --hue: 48 }
+body[data-theme="dragon"] { --hue: 10 }
+body[data-theme="conan"] { --hue: 350 }
+body[data-theme="potter"] { --hue: 277 }
+body:not([data-theme="pokedex"]) main .keys button.move {
+  background-image: var(--skill);
+  background-color: var(--paper);
+  background-size: auto 85%;
+  box-shadow: inset 0 0 0 100px #fff9, 0 3px var(--trim);
+}
+
+body:not([data-theme="pokedex"]) main .keys button.digit {
+  background-size: cover;
+  background-position: center 24%;
+  box-shadow: inset 0 0 0 100px #ffffff89, 0 3px var(--trim);
+}
