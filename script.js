@@ -85,25 +85,6 @@ document.addEventListener('keydown', event => {
 });
 
 
-/* Generation I keypad */
-
-const moves = {
-  '÷': ['poison', 'Sludge Bomb'],
-  '×': ['electric', 'Thunderbolt'],
-  '−': ['ice', 'Ice Beam'],
-  '+': ['fire', 'Flamethrower']
-};
-document.querySelectorAll('.keys button').forEach(button => {
-  const key = button.textContent;
-  if (/^[0-9]$/.test(key)) {
-    button.classList.add('digit');
-  } else if (moves[key]) {
-    const [type, name] = moves[key];
-    button.classList.add('move', type);
-    button.title = name;
-  }
-});
-
 // Character images from AniList and HP-API.
 const casts = {
   naruto: [
@@ -196,44 +177,51 @@ const casts = {
   ]
 };
 
-function artwork(content) {
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" stroke="#181932" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">' + content + '</svg>';
-  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
-}
-
-// Operator illustrations in divide, multiply, subtract, add order.
+// Move and spell images from the series wikis via wsrv.nl, and Detective Conan World.
 const skills = {
-  naruto: [
-    ['Shadow Clone Jutsu','8640d9','M6 57V38Q6 16 24 16T42 38V57ZM38 57V38Q38 16 56 16T74 38V57Z'],
-    ['Chidori','088eef','M44 4L11 46H33L20 77L70 30H46L63 4Z'],
-    ['Rasengan','009eea','M41 6A34 34 0 1 1 6 40Q12 10 43 14Q77 23 57 53Q33 74 21 45Q18 19 43 26Q57 33 44 45L33 38Q39 54 49 41Q52 29 38 32Q28 39 40 51Q65 49 54 25Q23 3 12 40Q15 70 48 67Q75 57 64 25Z'],
-    ['Fireball Jutsu','ff4217','M34 3Q44 24 21 38L17 23Q-6 69 37 75Q78 73 66 29L55 43Q56 17 34 3Z']
-  ],
-  doraemon: [
-    ['Anywhere Door','ff3389','M15 5H65V75H15ZM22 12V75H57V12ZM46 41a4 4 0 1 0 8 0a4 4 0 1 0-8 0'],
-    ['Take-copter','ffae00','M40 23Q-7 0 4 30Q17 35 40 23Q81 47 76 16Q63 10 40 23ZM36 20H44V60H36ZM18 69Q40 44 62 69Z'],
-    ['Small Light','26ac52','M7 64L34 37L43 14L67 38L45 47L18 75ZM48 11L74 5L70 32Z'],
-    ['Time Machine','038dd9','M7 49H73L63 64H14ZM17 47V16H24V47ZM37 24a17 17 0 1 0 34 0a17 17 0 1 0-34 0M54 11V25L65 29']
-  ],
-  dragon: [
-    ['Destructo Disc','ff9700','M4 57Q-3 32 65 15Q98 25 31 60Q10 67 4 57ZM15 52Q42 47 65 23Q26 34 15 52Z'],
-    ['Final Flash','ffb000','M39 2L47 24L73 7L56 34L79 40L55 47L69 73L44 57L36 79L29 53L3 68L23 43L1 30L30 31Z'],
-    ['Spirit Bomb','00a3db','M8 40a32 32 0 1 0 64 0a32 32 0 1 0-64 0M18 37Q21 13 48 18Q27 24 18 37Z'],
-    ['Kamehameha','1061ff','M4 69L38 20A23 23 0 1 1 62 46L9 77L36 43Z']
-  ],
-  conan: [
-    ['Detective Badge','d28a02','M40 4L71 16V41Q66 65 40 77Q14 65 9 41V16ZM40 17L45 31L61 32L49 42L53 58L40 49L27 58L31 42L19 32L35 31Z'],
-    ['Voice-changing Bow Tie','ec1532','M6 12L74 63V12L6 63ZM32 30H48V48H32Z'],
-    ['Stun-Gun Wristwatch','397dc2','M27 3H53V77H27ZM14 40a26 26 0 1 0 52 0a26 26 0 1 0-52 0M40 20V40L55 49'],
-    ['Power-Enhancing Kick Shoes','ec4312','M5 30L29 17L49 42L72 50L74 64H6ZM5 56H74M31 38L41 31M40 44L48 37']
-  ],
-  potter: [
-    ['Expecto Patronum','019eca','M29 70L25 36L9 26L4 6L17 21L21 5L24 25L40 36L56 25L59 5L63 21L76 6L71 26L55 36L51 70L40 77Z'],
-    ['Expelliarmus','e42a25','M5 69L36 38L43 45L12 76ZM45 35L24 17L47 22L57 2L59 25L78 32L57 38L55 59Z'],
-    ['Wingardium Leviosa','8d47d7','M5 76L22 52Q9 11 75 4L68 29L45 35L63 36Q52 57 28 57ZM26 51L57 20'],
-    ['Lumos','ffb000','M39 1L47 30L77 39L48 48L39 79L30 48L2 39L30 30ZM62 3V19M54 11H70M12 56V74M3 65H21']
-  ]
+  pokedex: {
+    '÷': ["Sludge Bomb","https://wsrv.nl/?url=static.wikia.nocookie.net/pokemon/images/e/e0/Sludge_Bomb_VI.png/revision/latest?cb=20151229222621&w=360&output=png","395.556% 246.429%","51.128% 39.024%"],
+    '×': ["Thunderbolt","https://wsrv.nl/?url=static.wikia.nocookie.net/pokemon/images/4/4b/Thunderbolt_VIII.png/revision/latest?cb=20200509154847&w=240","200% 276%","94.382% 13.636%"],
+    '−': ["Ice Beam","https://wsrv.nl/?url=static.wikia.nocookie.net/pokemon/images/8/8a/Drake_Dragonite_Ice_Beam_anime.png/revision/latest?cb=20250821012014&w=360&output=png","211.905% 174.684%","68.085% 88.136%"],
+    '+': ["Flamethrower","https://wsrv.nl/?url=static.wikia.nocookie.net/pokemon/images/f/f2/Flamethrower_SV.jpg/revision/latest?cb=20260110023252&w=240","217.073% 200%","83.333% 31.884%"]
+  },
+  naruto: {
+    '÷': ["Shadow Clone Jutsu","https://wsrv.nl/?url=static.wikia.nocookie.net/naruto/images/0/07/Tobirama_creating_Shadow_Clones.png/revision/latest?cb=20140904190251&w=240","386.957% 281.633%","45.455% 2.247%"],
+    '×': ["Chidori","https://wsrv.nl/?url=static.wikia.nocookie.net/naruto/images/5/50/Sasuke%27s_chidori.png/revision/latest?cb=20220118071928&w=240","523.529% 431.25%","47.222% 89.623%"],
+    '−': ["Rasengan","https://wsrv.nl/?url=static.wikia.nocookie.net/naruto/images/2/28/Rasengan.png/revision/latest?cb=20250401003710&w=240","659.259% 627.273%","14.57% 28.448%"],
+    '+': ["Fireball Jutsu","https://wsrv.nl/?url=static.wikia.nocookie.net/naruto/images/4/48/Grandfire_Ball.PNG/revision/latest?cb=20160429031210&w=240","237.333% 166.265%","60.194% 78.182%"]
+  },
+  doraemon: {
+    '÷': ["Anywhere Door","https://wsrv.nl/?url=static.wikia.nocookie.net/doraemon/images/6/6b/AnywhereDoor.png/revision/latest?cb=20260616175309%26path-prefix=en&w=240"],
+    '×': ["Take-copter","https://wsrv.nl/?url=static.wikia.nocookie.net/doraemon/images/3/37/TakeCopter.png/revision/latest?cb=20260616173213%26path-prefix=en&w=240"],
+    '−': ["Small Light","https://wsrv.nl/?url=static.wikia.nocookie.net/doraemon/images/e/e5/Small_Light.jpg/revision/latest?cb=20190630111918%26path-prefix=en&w=240"],
+    '+': ["Time Machine","https://wsrv.nl/?url=static.wikia.nocookie.net/doraemon/images/5/5f/TimeMachine.png/revision/latest?cb=20251024063141%26path-prefix=en&w=240"]
+  },
+  dragon: {
+    '÷': ["Destructo Disc","https://wsrv.nl/?url=static.wikia.nocookie.net/dragonball/images/1/1a/Destructo_Disc_2.png/revision/latest?cb=20260515044717&w=240","136.923% 431.25%","41.667% 6.604%"],
+    '×': ["Final Flash","https://wsrv.nl/?url=static.wikia.nocookie.net/dragonball/images/8/8c/SSJ_Vegeta_fires_Final_Flash_at_Cell_Jr.png/revision/latest?cb=20260524224021&w=240","335.849% 215.625%","30.4% 16.216%"],
+    '−': ["Spirit Bomb","https://wsrv.nl/?url=static.wikia.nocookie.net/dragonball/images/5/53/Goku_DBZ_Ep_93_007.png/revision/latest?cb=20171021004959&w=240","153.448% 530.769%","51.613% 0%"],
+    '+': ["Kamehameha","https://wsrv.nl/?url=static.wikia.nocookie.net/dragonball/images/e/e7/Goku_DBZ_Ep_31_008.png/revision/latest?cb=20170828193815&w=240","179.798% 184%","97.468% 3.175%"]
+  },
+  conan: {
+    '÷': ["Detective Badge","https://www.detectiveconanworld.com/wiki/images/thumb/0/01/Vlcsnap-2019-01-05-11h49m17s093.png/300px-Vlcsnap-2019-01-05-11h49m17s093.png","257.971% 148.387%","11.009% 44.444%"],
+    '×': ["Voice-changing Bow Tie","https://www.detectiveconanworld.com/wiki/images/2/22/Voice-Changing_Bowtie_artwork.png"],
+    '−': ["Stun-Gun Wristwatch","https://www.detectiveconanworld.com/wiki/images/c/c8/Stun-Gun_Wristwatch_60px.jpg","265.672% 184%","46.847% 23.81%"],
+    '+': ["Power-Enhancing Kick Shoes","https://www.detectiveconanworld.com/wiki/images/thumb/8/83/Power-Enhancing_Kick_Shoes_Profile.jpg/275px-Power-Enhancing_Kick_Shoes_Profile.jpg","144.715% 116.949%","47.273% 50%"]
+  },
+  potter: {
+    '÷': ["Expecto Patronum","https://wsrv.nl/?url=static.wikia.nocookie.net/harrypotter/images/f/fe/Patronus_PM_SilverStagPatronus_MomentIllust.jpg/revision/latest?cb=20170314002945&w=240"],
+    '×': ["Expelliarmus","https://wsrv.nl/?url=static.wikia.nocookie.net/harrypotter/images/c/c8/ExpelliarmusHM.png/revision/latest?cb=20201219102824&w=240","395.556% 260.377%","39.098% 89.412%"],
+    '−': ["Wingardium Leviosa","https://wsrv.nl/?url=static.wikia.nocookie.net/harrypotter/images/9/91/WingardiumLeviosaHM.png/revision/latest?cb=20201213231717&w=240"],
+    '+': ["Lumos","https://wsrv.nl/?url=static.wikia.nocookie.net/harrypotter/images/8/86/LumosHM.png/revision/latest?cb=20201213231126&w=240"]
+  },
 };
+
+document.querySelectorAll('.keys button').forEach(button => {
+  const key = button.textContent;
+  if (/^[0-9]$/.test(key)) button.classList.add('digit');
+  if (skills.pokedex[key]) button.classList.add('move');
+});
 
 function decorateKeys(id) {
   const pool = id === 'pokedex' ? Array.from({length:151}, (_,i) => i+1) : [...casts[id]];
@@ -249,14 +237,12 @@ function decorateKeys(id) {
     }
   }
   for (const key of document.querySelectorAll('.move')) {
-    if (id === 'pokedex') {
-      key.title = moves[key.textContent][1];
-      key.style.removeProperty('--skill');
-    } else {
-      const [name,color,path] = skills[id]['÷×−+'.indexOf(key.textContent)];
-      key.title = name;
-      key.style.setProperty('--skill', artwork('<path fill="#'+color+'" fill-rule="evenodd" d="'+path+'"/>'));
-    }
+    // Fixed percentage frames keep the caster outside the key at any viewport size.
+    const [name, url, size = 'contain', position = 'center'] = skills[id][key.textContent];
+    key.style.setProperty('--skill-size', size);
+    key.style.setProperty('--skill-position', position);
+    key.title = name;
+    key.style.setProperty('--skill', 'url("' + url + '")');
     key.setAttribute('aria-description', key.title);
   }
 }

@@ -150,24 +150,6 @@ main .keys button:last-child {
   background-position: left 4px center;
   image-rendering: pixelated;
 }
-.keys button.move {
-  background-size: 75% 85%, cover;
-  background-position: right bottom, center;
-}
-.keys .move.poison {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%237a2499' stroke='%23552272' stroke-width='2'%3E%3Ccircle cx='30' cy='38' r='17'/%3E%3Ccircle cx='47' cy='14' r='8'/%3E%3Ccircle cx='14' cy='14' r='4'/%3E%3C/g%3E%3Cpath d='M20 35Q21 29 28 28M44 13L46 11' stroke='%23f8ceff' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"), linear-gradient(140deg,#f5ddff,#c481df);
-}
-.keys .move.electric {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M36 3L10 34H27L19 57L52 22H34L46 3Z' fill='%23fff838' stroke='%23b57400' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"), linear-gradient(140deg,#fff8c6,#ffbf31);
-}
-.keys .move.ice {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M6 54L41 6L54 19Z' fill='%23e4ffff' stroke='%232385c6' stroke-width='2'/%3E%3Cpath d='M6 54L40 22L41 6M40 22L54 19' fill='%2372dfff' stroke='%232385c6' stroke-width='2'/%3E%3Cpath d='M15 15V29M8 22H22M43 36V52M35 44H51' stroke='white' stroke-width='4'/%3E%3C/svg%3E"), linear-gradient(140deg,#ddfaff,#61c4f6);
-}
-.keys .move.fire {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M27 3Q33 18 18 29L15 19C-12 66 66 69 48 22L42 30Q44 13 27 3' fill='%23f44b16' stroke='%23bf3314' stroke-width='2'/%3E%3Cpath d='M30 26C32 36 16 40 25 52Q44 58 38 38L34 42Z' fill='%23ffe854'/%3E%3C/svg%3E"), linear-gradient(140deg,#ffe4cd,#ff9064);
-}
-
-
 #brand { text-transform: uppercase; letter-spacing: 1px; font-size: clamp(11px,3.8vw,15px) }
 
 #lens:focus-visible { outline: 3px solid white; outline-offset: 8px }
@@ -264,10 +246,12 @@ body[data-theme="doraemon"] { --hue: 48 }
 body[data-theme="dragon"] { --hue: 10 }
 body[data-theme="conan"] { --hue: 350 }
 body[data-theme="potter"] { --hue: 277 }
-body:not([data-theme="pokedex"]) main .keys button.move {
+body[data-theme] main .keys button.move {
   background-image: var(--skill);
-  background-color: var(--paper);
-  background-size: auto 85%;
+  background-color: var(--paper, #edf2fa);
+  background-size: var(--skill-size);
+  background-position: var(--skill-position);
+  background-repeat: no-repeat;
   box-shadow: inset 0 0 0 100px #fff9, 0 3px var(--trim);
 }
 
